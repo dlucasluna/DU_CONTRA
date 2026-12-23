@@ -2,6 +2,60 @@
 
 # DU_CONTRA
 
+**If it’s broken, I’ll call it out.**
+
+Use the agent for an independent second opinion. The original skill is still available below.
+
+## Agent · DU_CONTRA
+
+| Agent | |
+|---|---|
+| **DU_CONTRA** · `review` | Start with the highest-impact defect. |
+| **SEM PIEDADE** · `deep` | Also investigate causes, edge cases, integrations and minute details. |
+| **FISCAL** · `fiscal` | Compare against the previous report and flag blockers, uncertainties and regressions. |
+
+### Install a native profile
+
+```sh
+git clone https://github.com/dlucasluna/DU_CONTRA.git
+cd DU_CONTRA
+```
+
+Pick one install line. Run from the cloned directory. On Windows replace `python3` with `python` or `py -3`.
+
+```sh
+python3 du_contra.py install codex en
+python3 du_contra.py install claude en
+python3 du_contra.py install gemini en
+```
+
+Restart the client and ask it to delegate the review to the `du-contra` agent. Profiles are read-only. Check custom subagent support if the profile is missing. Installation refuses to overwrite an existing profile. Move the old profile out of the agents directory before updating.
+
+[Codex](agents/en/codex/du-contra.toml) · [Claude Code](agents/en/claude/du-contra.md) · [Gemini CLI](agents/en/gemini/du-contra.md)
+
+### Stateful audits with Codex CLI
+
+Requires Python 3.9+ and a current, authenticated Codex CLI. The `run` command works independently of native profiles. Replace the sample path and filename.
+
+```sh
+python3 du_contra.py run ../project "Check whether the two-number average is correct." --lang en --mode deep --include calc.py
+python3 du_contra.py run ../project "Recheck the requirements and look for regressions." --lang en --mode fiscal --include calc.py --watch 60
+```
+
+Watch runs once and repeats when selected file contents change. Stop with Ctrl+C. Each run may use your quota. There is no background service or automatic approval.
+
+The default requests read-only access. With `--include`, selected text is sent to the model. Repeat for UTF-8 files up to 120,000 bytes combined. Without it, the CLI may inspect the project within its permissions. Share only authorized material and remove secrets first. Reports live under `~/.du-contra/history/` by project path. Up to 16,000 characters from the most recent report are supplied next time. Use `--no-memory` to skip reading and saving these reports.
+
+Only use `--fix` on trusted projects. It enables workspace writes, excludes `--watch` and `--include`, and requires diff review. Restricted hosts may block commands.
+
+```sh
+python3 du_contra.py run ../project "Repair only the average formula and verify the results." --lang en --fix
+```
+
+Official guides · [Codex](https://developers.openai.com/codex/subagents/) · [Claude Code](https://code.claude.com/docs/en/sub-agents) · [Gemini CLI](https://geminicli.com/docs/core/subagents/)
+
+## Skill and portable version
+
 **Ready to ship? Put your work to the test.**
 
 DU_CONTRA is a deliberately blunt, flaws-only review skill. It checks the original brief against the actual delivery, pinpoints failures and gives you a fix and a way to verify it. Use it for code, animation, interfaces, plans and work by humans or AI. Sarcasm is welcome. Evidence is required.

@@ -2,6 +2,60 @@
 
 # DU_CONTRA
 
+**Si algo falla, te lo digo sin rodeos.**
+
+Usa el agente para obtener una segunda opinión independiente. La skill original sigue disponible más abajo.
+
+## Agente · DU_CONTRA
+
+| Agente | |
+|---|---|
+| **DU_CONTRA** · `review` | Empieza por el defecto de mayor impacto. |
+| **SEM PIEDADE** · `deep` | Investiga también causas, casos límite, integraciones y detalles mínimos. |
+| **FISCAL** · `fiscal` | Compara con el informe anterior y señala bloqueos, dudas y regresiones. |
+
+### Instala un perfil nativo
+
+```sh
+git clone https://github.com/dlucasluna/DU_CONTRA.git
+cd DU_CONTRA
+```
+
+Elige una línea de instalación. Ejecuta los comandos desde la carpeta clonada. En Windows cambia `python3` por `python` o `py -3`.
+
+```sh
+python3 du_contra.py install codex es
+python3 du_contra.py install claude es
+python3 du_contra.py install gemini es
+```
+
+Reinicia la aplicación y pide que delegue la revisión al agente `du-contra`. Los perfiles son de solo lectura. Comprueba la compatibilidad con subagentes personalizados si no aparece. El instalador conserva los perfiles existentes. Antes de actualizar, mueve el perfil anterior fuera de la carpeta de agentes.
+
+[Codex](agents/es/codex/du-contra.toml) · [Claude Code](agents/es/claude/du-contra.md) · [Gemini CLI](agents/es/gemini/du-contra.md)
+
+### Auditorías con memoria mediante Codex CLI
+
+Requiere Python 3.9+ y Codex CLI actualizado con sesión iniciada. El comando `run` es independiente de los perfiles nativos. Sustituye la ruta y el archivo por los tuyos.
+
+```sh
+python3 du_contra.py run ../project "Comprueba si la media de dos números es correcta." --lang es --mode deep --include calc.py
+python3 du_contra.py run ../project "Revisa otra vez los requisitos y busca regresiones." --lang es --mode fiscal --include calc.py --watch 60
+```
+
+El monitor revisa al inicio y cada vez que cambia el contenido seleccionado. Detén el proceso con Ctrl+C. Cada ejecución puede consumir cuota. No hay servicio en segundo plano ni aprobación automática.
+
+El modo predeterminado solicita solo lectura. Con `--include`, el texto elegido se envía al modelo. Repite la opción para archivos UTF-8 de hasta 120.000 bytes en total. Sin ella, el CLI puede inspeccionar el proyecto dentro de sus permisos. Usa solo material autorizado y retira secretos. Los informes se guardan en `~/.du-contra/history/` por ruta de proyecto. La siguiente ejecución recibe hasta 16.000 caracteres del último informe. Usa `--no-memory` para evitar la lectura y escritura de estos informes.
+
+Usa `--fix` solo en proyectos de confianza. Permite escribir en el espacio de trabajo, excluye `--watch` y `--include` y requiere revisar los cambios. Los entornos restringidos pueden bloquear comandos.
+
+```sh
+python3 du_contra.py run ../project "Corrige solo la fórmula de la media y comprueba los resultados." --lang es --fix
+```
+
+Guías oficiales · [Codex](https://developers.openai.com/codex/subagents/) · [Claude Code](https://code.claude.com/docs/en/sub-agents) · [Gemini CLI](https://geminicli.com/docs/core/subagents/)
+
+## Skill y versión portátil
+
 **¿Tu proyecto está listo? Que aguante una segunda opinión.**
 
 DU_CONTRA es una herramienta de revisión que busca exclusivamente los puntos negativos. Compara el encargo con la entrega, localiza los fallos y explica cómo corregirlos y comprobar el resultado. Sirve para código, animación, interfaces, planes y trabajos de personas o de IA. El sarcasmo viene incluido. Las críticas requieren pruebas.
